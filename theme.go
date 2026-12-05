@@ -26,6 +26,51 @@ type Theme struct {
 	Status  StatusRoles
 }
 
+// Styles builds the pre-configured Lip Gloss v2 style primitives for t.
+func (t Theme) Styles() Styles {
+	return NewStyles(t)
+}
+
+// WithoutColor returns a copy of t with every semantic color role replaced by
+// lipgloss.NoColor{}, preserving Name and Dark metadata.
+//
+// Styles built from the returned theme keep structural attributes such as
+// bold, faint, borders, and padding while emitting no color escape sequences.
+func (t Theme) WithoutColor() Theme {
+	none := lipgloss.NoColor{}
+	return Theme{
+		Name: t.Name,
+		Dark: t.Dark,
+		Surface: SurfaceRoles{
+			Base:    none,
+			Surface: none,
+			Overlay: none,
+		},
+		Text: TextRoles{
+			Primary:   none,
+			Secondary: none,
+			Muted:     none,
+			Inverse:   none,
+		},
+		Accent: AccentRoles{
+			Primary:   none,
+			Secondary: none,
+			Tertiary:  none,
+		},
+		Border: BorderRoles{
+			Default: none,
+			Focused: none,
+			Subtle:  none,
+		},
+		Status: StatusRoles{
+			Info:    none,
+			Success: none,
+			Warning: none,
+			Error:   none,
+		},
+	}
+}
+
 // SurfaceRoles defines background colors for containers and highlights.
 type SurfaceRoles struct {
 	// Base is the primary canvas background. It is lipgloss.NoColor{} for
@@ -89,44 +134,4 @@ type StatusRoles struct {
 // Default returns the default theme (ANSI).
 func Default() Theme {
 	return ANSI()
-}
-
-// WithoutColor returns a copy of t with every semantic color role replaced by
-// lipgloss.NoColor{}, preserving Name and Dark metadata.
-//
-// Styles built from the returned theme keep structural attributes such as
-// bold, faint, borders, and padding while emitting no color escape sequences.
-func (t Theme) WithoutColor() Theme {
-	none := lipgloss.NoColor{}
-	return Theme{
-		Name: t.Name,
-		Dark: t.Dark,
-		Surface: SurfaceRoles{
-			Base:    none,
-			Surface: none,
-			Overlay: none,
-		},
-		Text: TextRoles{
-			Primary:   none,
-			Secondary: none,
-			Muted:     none,
-			Inverse:   none,
-		},
-		Accent: AccentRoles{
-			Primary:   none,
-			Secondary: none,
-			Tertiary:  none,
-		},
-		Border: BorderRoles{
-			Default: none,
-			Focused: none,
-			Subtle:  none,
-		},
-		Status: StatusRoles{
-			Info:    none,
-			Success: none,
-			Warning: none,
-			Error:   none,
-		},
-	}
 }
