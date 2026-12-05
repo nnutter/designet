@@ -62,6 +62,7 @@ func main() {
 - `github.com/nnutter/designet`: semantic `Theme` roles (`Surface`, `Text`, `Accent`, `Border`, `Status`), built-in themes (`ansi`, `catppuccin-mocha`, `catppuccin-latte`, `tokyo-night`, `nord`), `Styles` primitives (headings, badges, status text, borders, tables, lists), `Registry` (`Lookup`, `Register`, `List`), and `Resolve` (`DESIGNET_THEME` + `NO_COLOR`).
 - `github.com/nnutter/designet/palette`: curated raw color palettes (`ANSI`, `CatppuccinMocha`, `CatppuccinLatte`, `TokyoNight`, `Nord`) for defining custom themes.
 - `github.com/nnutter/designet/designetfang`: `charm.land/fang/v2` `ColorScheme` adapter.
+- `github.com/nnutter/designet/designetglamour`: `charm.land/glamour/v2` `StyleConfig` and Glow-compatible JSON style adapter for Markdown rendering.
 - `github.com/nnutter/designet/designetlog`: `charm.land/log/v2` `Styles` adapter.
 
 ## Development
